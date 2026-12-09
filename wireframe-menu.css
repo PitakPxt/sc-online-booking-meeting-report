@@ -36,3 +36,11 @@
   padding-inline: 0;
 }
 .booking-content > .gallery:has(> .prototype) { grid-template-columns: minmax(0, 1fr); }
+
+/* Keep the tablet preview proportions while reducing both axes by half. */
+.booking-content { container-type: inline-size; }
+.booking-content :is(.gallery > .prototype, .prototype-pane > .app-frame) {
+  width: min(744px, 100cqw);
+  margin-inline: auto;
+  zoom: .5;
+}
