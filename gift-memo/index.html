@@ -9,15 +9,23 @@
   <link rel="stylesheet" href="../wireframe-menu.css">
 </head>
 <body>
-  <header class="booking-menu">
-    <p class="booking-menu-title">Booking Wireframes</p>
-    <p class="booking-menu-note">ข้อมูลและราคาในหน้านี้เป็นตัวอย่าง</p>
-    <nav class="booking-menu-links" aria-label="เมนู Booking Wireframes">
-      <a href="../gift-memo/" aria-current="page">UI Update</a>
-      <a href="../news/">ข่าวสาร</a>
-    </nav>
-    <p class="booking-menu-subpage">M2 ของแถมและของแต่ง</p>
-  </header>
+  <div class="booking-shell">
+    <aside class="booking-sidebar">
+      <header class="booking-menu-header">
+        <p class="booking-menu-title">Booking Wireframes</p>
+        <p class="booking-menu-note">ข้อมูลและราคาในหน้านี้เป็นตัวอย่าง</p>
+      </header>
+      <nav class="booking-menu-links" aria-label="เมนู Booking Wireframes">
+        <ul>
+          <li>
+            <span class="booking-menu-category">UI Update</span>
+            <ul><li><a href="../gift-memo/" aria-current="page">M2 ของแถมและของแต่ง</a></li></ul>
+          </li>
+          <li><a href="../news/">ข่าวสาร</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <div class="booking-content">
   <header class="gallery-header">
     <p class="project">SC Online Booking · Wireframe Gallery</p>
     <h1>หมายเหตุของแถม</h1>
@@ -86,6 +94,8 @@
     <img src="assets/notice-info.svg" alt="">
     <span id="status" role="status"></span>
     <button type="button" id="undo-memo" hidden>เลิกทำ</button>
+  </div>
+    </div>
   </div>
 </body>
 </html>
