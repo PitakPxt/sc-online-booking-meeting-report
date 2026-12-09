@@ -1,0 +1,20 @@
+.booking-menu {
+  box-sizing: border-box;
+  padding: 22px max(16px, calc((100% - 1190px) / 2)) 18px;
+  border-bottom: 1px solid #dedee3;
+  background: #fff;
+  color: #202126;
+  font-family: "Noto Sans Thai", Thonburi, Tahoma, sans-serif;
+}
+.booking-menu-title { margin: 0; font-size: clamp(24px, 4vw, 32px); font-weight: 700; line-height: 1.25; }
+.booking-menu-note { margin: 4px 0 14px; color: #555963; font-size: 14px; }
+.booking-menu-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.booking-menu a {
+  box-sizing: border-box; display: inline-flex; align-items: center; min-height: 44px;
+  padding: 6px 12px; border-radius: 8px; color: #243451; font-size: 14px;
+  text-underline-offset: 3px;
+}
+.booking-menu a[aria-current] { background: #e7eef9; color: #2056aa; font-weight: 700; text-decoration: none; }
+.booking-menu a:hover { background: #f0f4fb; }
+.booking-menu a:focus-visible { outline: 2px solid #2c65c2; outline-offset: 2px; }
+.booking-menu-subpage { margin: 6px 0 0 12px; padding: 4px 0 4px 12px; border-left: 1px solid #dedee3; color: #555963; font-size: 14px; }

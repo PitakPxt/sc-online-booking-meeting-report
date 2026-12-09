@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แคมเปญและข่าวสาร | SC Online Booking</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery.js" defer></script>
+  <link rel="stylesheet" href="../wireframe-menu.css">
+</head>
+<body>
+  <header class="booking-menu">
+    <p class="booking-menu-title">Booking Wireframes</p>
+    <p class="booking-menu-note">ข้อมูลและราคาในหน้านี้เป็นตัวอย่าง</p>
+    <nav class="booking-menu-links" aria-label="เมนู Booking Wireframes">
+      <a href="../gift-memo/">UI Update</a>
+      <a href="../news/" aria-current="page">ข่าวสาร</a>
+    </nav>
+    <p class="booking-menu-subpage">แคมเปญและข่าวสาร</p>
+  </header>
+  <main class="gallery">
+    <header class="gallery-header">
+      <a class="project-name" href="#prototype">SC Online Booking</a>
+      <h1>แคมเปญและข่าวสาร</h1>
+    </header>
+
+    <section class="prototype-pane" aria-labelledby="prototype">
+      <div class="pane-heading">
+        <h2 id="prototype">ต้นแบบหน้าหลัก</h2>
+        <p>ข้อมูลสำหรับทดลอง</p>
+      </div>
+      <div class="layout-options" role="group" aria-label="ตำแหน่งข่าวสารในต้นแบบ">
+        <button type="button" data-news-layout="home" aria-pressed="true" aria-controls="app">ข่าวสารบนหน้าหลัก</button>
+        <button type="button" data-news-layout="menu" aria-pressed="false" aria-controls="app">เมนูข่าวสารแยก</button>
+      </div>
+      <div class="app-frame" id="app" data-news-layout="home">
+        <section class="app-screen" id="home-screen" aria-label="หน้าหลัก">
+          <header class="app-header">
+            <div class="brand">
+              <img src="assets/imgBrandSymbol.svg" alt="" width="28" height="21">
+              <img src="assets/imgBrandWordmark.svg" alt="Isuzu Siam City" width="135" height="8">
+            </div>
+            <div class="branch">
+              <img src="assets/imgBranchDivider.svg" alt="" class="branch-divider">
+              <img src="assets/imgLocationIcon.svg" alt="" width="16" height="16">
+              <span>ลาดพร้าว</span>
+            </div>
+            <div class="staff">
+              <span class="avatar" aria-hidden="true">SC</span>
+              <span class="staff-copy"><strong>พนักงานตัวอย่าง</strong><span>ที่ปรึกษาการขาย</span></span>
+              <img class="staff-arrow" src="assets/imgVuesaxLinearArrowRight1.svg" alt="" width="20" height="20">
+            </div>
+          </header>
+
+          <div class="app-scroll home-scroll">
+            <section class="showroom" aria-label="แบนเนอร์โชว์รูม" data-carousel>
+              <div class="carousel-track showroom-track" id="showroom-track" tabindex="0" aria-label="ภาพโชว์รูมและรถยนต์" data-track>
+                <figure class="showroom-slide" data-slide>
+                  <img class="showroom-photo" src="assets/imgShowroomPhoto.png" alt="โชว์รูมอีซูซุสยามซิตี้">
+                </figure>
+                <figure class="showroom-slide" data-slide>
+                  <img class="showroom-photo" src="assets/imgVehiclePhoto.png" alt="รถยนต์อีซูซุในโชว์รูม">
+                  <img class="model-mark mark-one" src="assets/imgVehicleModelMark.png" alt="">
+                </figure>
+                <figure class="showroom-slide" data-slide>
+                  <img class="showroom-photo" src="assets/imgVehiclePhoto1.png" alt="รถยนต์อีซูซุหน้าตึกโชว์รูม">
+                  <img class="model-mark mark-two" src="assets/imgVehicleModelMark1.png" alt="">
+                </figure>
+                <figure class="showroom-slide" data-slide>
+                  <img class="showroom-photo" src="assets/imgVehiclePhoto2.png" alt="รถยนต์อีซูซุอีกหนึ่งรุ่น">
+                  <img class="model-mark mark-three" src="assets/imgVehicleModelMark2.png" alt="">
+                </figure>
+              </div>
+              <div class="showroom-controls" role="group" aria-label="เลือกภาพโชว์รูม" data-pagination
+                   data-indicators="imgActiveSlide1.svg,imgActiveSlide2.svg,imgActiveSlide3.svg,imgActiveSlide4.svg"></div>
+            </section>
+
+            <section class="shortcuts" aria-label="ทางลัดงานจอง">
+              <div class="shortcut shortcut-primary">
+                <span class="booking-icon" aria-hidden="true">
+                  <img class="icon-layer icon-outline" src="assets/imgVector.svg" alt="">
+                  <img class="icon-layer icon-circle" src="assets/imgVector1.svg" alt="">
+                  <img class="icon-layer icon-plus-vertical" src="assets/imgVector2.svg" alt="">
+                  <img class="icon-layer icon-plus-horizontal" src="assets/imgVector3.svg" alt="">
+                  <img class="icon-layer icon-clip" src="assets/imgVector4.svg" alt="">
+                  <img class="icon-layer icon-line-one" src="assets/imgVector5.svg" alt="">
+                  <img class="icon-layer icon-line-two" src="assets/imgVector6.svg" alt="">
+                  <img class="icon-layer icon-base" src="assets/imgNote.svg" alt="">
+                </span>
+                <img src="assets/imgBookingIconDivider.svg" alt="" class="shortcut-divider">
+                <div class="shortcut-copy">
+                  <strong>สร้างใบจอง <span class="shortcut-chevron"><img src="assets/imgVuesaxLinearArrowRight.svg" alt="" width="16" height="16"></span></strong>
+                  <span>เริ่มสร้างใบจองใหม่</span>
+                </div>
+                <span class="shortcut-art create-art"></span>
+              </div>
+              <div class="secondary-shortcuts">
+                <div class="shortcut shortcut-secondary">
+                  <strong>รายการจอง</strong>
+                  <span class="shortcut-art list-art"></span>
+                </div>
+                <div class="shortcut shortcut-secondary">
+                  <strong>ส่งมอบ</strong>
+                  <span class="shortcut-art delivery-art"></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="campaign-section" id="campaigns" aria-labelledby="campaigns-title">
+              <h3 class="section-title" id="campaigns-title" tabindex="-1">แคมเปญ</h3>
+              <ul class="article-grid" id="home-campaigns"></ul>
+            </section>
+
+            <section class="news-section" id="company-news" aria-labelledby="company-news-title">
+              <h3 class="section-title" id="company-news-title" tabindex="-1">ข่าวสาร</h3>
+              <ul class="article-grid news-cards" id="latest-news"></ul>
+            </section>
+          </div>
+
+        </section>
+
+        <section class="app-screen inner-screen" id="news-list-screen" aria-labelledby="news-list-title" hidden>
+          <header class="inner-header news-header">
+            <h3 id="news-list-title" tabindex="-1">ข่าวสาร</h3>
+          </header>
+          <div class="app-scroll inner-content">
+            <ul class="article-grid news-cards" id="all-news"></ul>
+          </div>
+        </section>
+
+        <section class="app-screen inner-screen article-screen" id="article-screen" aria-labelledby="article-title" hidden>
+          <header class="inner-header">
+            <button class="icon-button back-button" type="button" aria-label="ย้อนกลับ" data-back><img src="assets/imgArrowLeft.svg" alt="" width="24" height="24"></button>
+            <p id="article-section"></p>
+          </header>
+          <div class="app-scroll inner-content">
+            <article class="article">
+              <p class="article-meta" id="article-meta"></p>
+              <h3 id="article-title" tabindex="-1"></h3>
+              <p class="article-date" id="article-date"></p>
+              <img id="article-image" alt="" hidden>
+              <h4 id="article-subheading" hidden>เงื่อนไขของรายการ</h4>
+              <div class="article-body" id="article-body"></div>
+            </article>
+          </div>
+          <div class="safe-area" aria-hidden="true"></div>
+        </section>
+
+        <footer class="app-footer">
+          <ul class="app-tabs" aria-label="เมนูหลัก">
+            <li><button type="button" class="app-tab" id="home-tab" aria-current="page" aria-controls="home-screen" disabled><img src="assets/imgVuesaxBoldHome2.svg" alt="" width="24" height="24">หน้าหลัก</button></li>
+            <li class="app-tab"><img src="assets/imgVuesaxLinearClipboardClose.svg" alt="" width="24" height="24">ถอนจอง</li>
+            <li class="app-tab"><img src="assets/imgVuesaxLinearHouse2.svg" alt="" width="24" height="24">สต็อกรถยนต์</li>
+            <li id="news-tab-item" hidden>
+              <button type="button" class="app-tab" id="news-tab" aria-controls="news-list-screen">
+                <img class="news-tab-icon" src="assets/imgVuesaxLinearDocumentText.svg" alt="" width="24" height="24">
+                ข่าวสาร
+              </button>
+            </li>
+            <li class="app-tab"><img src="assets/imgVuesaxLinearNotification.svg" alt="" width="24" height="24">แจ้งเตือน</li>
+          </ul>
+          <div class="safe-area" aria-hidden="true"></div>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

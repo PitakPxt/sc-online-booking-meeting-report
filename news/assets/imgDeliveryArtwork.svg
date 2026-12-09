@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="360" height="120" viewBox="0 0 360 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Artwork Mask Shape" d="M0 0H336C349.255 0 360 10.7452 360 24V96C360 109.255 349.255 120 336 120H0V0Z" fill="url(#paint0_linear_0_588)"/>
+<defs>
+<linearGradient id="paint0_linear_0_588" x1="-49.5" y1="60.5128" x2="359.967" y2="56.8455" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>
