@@ -1,21 +1,23 @@
 .booking-shell {
   display: grid;
-  min-height: 100vh;
+  gap: 20px;
+  padding: clamp(16px, 2vw, 26px);
+  background: #f2f2f4;
   font-family: "Noto Sans Thai", Thonburi, Tahoma, sans-serif;
 }
 .booking-content { min-width: 0; }
-.booking-sidebar { background: #f2f2f4; color: #202126; }
-.booking-menu-header { padding: 22px 18px; background: #fff; border-bottom: 1px solid #dedee3; }
-.booking-menu-title { margin: 0; font-size: 23px; font-weight: 700; line-height: 1.25; }
+.booking-sidebar { min-width: 0; color: #202126; }
+.booking-menu-header { padding: 22px clamp(16px, 2vw, 26px); background: #fff; border-bottom: 1px solid #dedee3; }
+.booking-menu-title { margin: 0; font-size: clamp(25px, 3vw, 34px); font-weight: 700; line-height: 1.25; }
 .booking-menu-note { margin: 6px 0 0; color: #555963; font-size: 14px; }
 .booking-menu-links {
-  margin: 18px; padding: 12px; border: 1px solid #dedee3;
+  margin: 0; padding: 16px; border: 1px solid #dedee3;
   border-radius: 14px; background: #fff;
 }
 .booking-menu-links ul { display: grid; list-style: none; margin: 0; padding: 0; }
 .booking-menu-links > ul { gap: 5px; }
 .booking-menu-links ul ul { margin: 4px 0; padding-inline-start: 8px; border-inline-start: 1px solid #dedee3; }
-.booking-menu-category { padding: 4px 8px; color: #2056aa; font-weight: 700; }
+.booking-menu-category { display: inline-block; padding: 4px 8px; border-radius: 6px; background: #e7eef9; color: #2056aa; font-weight: 700; }
 .booking-menu-links a {
   display: flex; align-items: center; min-height: 44px;
   padding: 6px 8px; border-radius: 8px; color: #384054; font-size: 14px;
@@ -26,5 +28,7 @@
 .booking-menu-links a:focus-visible { outline: 2px solid #2c65c2; outline-offset: 2px; }
 @media (min-width: 850px) {
   .booking-shell { grid-template-columns: clamp(228px, 22vw, 300px) minmax(0, 1fr); }
-  .booking-sidebar { align-self: start; position: sticky; top: 0; min-height: 100vh; border-inline-end: 1px solid #dedee3; }
+  .booking-sidebar { align-self: start; position: sticky; top: 20px; }
 }
+
+.booking-content > .gallery-header, .booking-content > .gallery { padding-inline: 0; }
