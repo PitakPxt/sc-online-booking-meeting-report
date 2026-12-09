@@ -1,7 +1,7 @@
 .booking-shell {
   display: grid;
-  gap: 20px;
-  padding: clamp(16px, 2vw, 26px);
+  gap: clamp(12px, 1.4vw, 20px);
+  padding: clamp(10px, 1.3vw, 20px);
   background: #f2f2f4;
   font-family: "Noto Sans Thai", Thonburi, Tahoma, sans-serif;
 }
@@ -27,8 +27,12 @@
 .booking-menu-links a:hover { background: #f0f4fb; }
 .booking-menu-links a:focus-visible { outline: 2px solid #2c65c2; outline-offset: 2px; }
 @media (min-width: 850px) {
-  .booking-shell { grid-template-columns: clamp(228px, 22vw, 300px) minmax(0, 1fr); }
+  .booking-shell { grid-template-columns: clamp(176px, 15vw, 216px) minmax(0, 1fr); }
   .booking-sidebar { align-self: start; position: sticky; top: 20px; }
 }
 
-.booking-content > .gallery-header, .booking-content > .gallery { padding-inline: 0; }
+.booking-content > .gallery-header, .booking-content > .gallery {
+  max-width: none;
+  padding-inline: 0;
+}
+.booking-content > .gallery:has(> .prototype) { grid-template-columns: minmax(0, 1fr); }
