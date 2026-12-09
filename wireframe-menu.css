@@ -52,3 +52,8 @@
 .booking-content > .gallery > .prototype[data-screen="picker"] { --frame-height: 1061; }
 .booking-content > .gallery > .prototype[data-screen="summary"] { --frame-height: 1349; }
 .booking-content > .gallery > .prototype[data-screen="detail"] { --frame-height: 1243; }
+
+/* News uses the project's portrait tablet viewport. */
+.booking-content .prototype-pane > .app-frame {
+  height: calc(min(744px, 100cqw) * 1060 / 744);
+}
