@@ -32,7 +32,6 @@ let detailFrom;
 let editingGift;
 let statusTimeout;
 let deletedMemo;
-let noteLayout = "icon";
 
 const get = id => document.getElementById(id);
 const screen = get("screen");
@@ -41,7 +40,6 @@ const action = get("action");
 const back = get("back");
 const dialog = get("memo-dialog");
 const memoValue = get("memo-value");
-const noteManager = get("note-manager");
 const prototype = document.querySelector(".prototype");
 const noteIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10A2.5 2.5 0 0 1 19.5 6v12a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 18V6A2.5 2.5 0 0 1 7 3.5Z"/><path d="M8.5 8.5h7m-7 3.5h7m-7 3.5h4"/></svg>';
 
@@ -164,39 +162,20 @@ function giftCard(gift, mode, selection, notes = memos) {
       label.append(checkbox);
       row.append(label);
 
-      const inlineAction = active && noteLayout === "inline";
-      const name = document.createElement(inlineAction ? "button" : "span");
+      const name = document.createElement("span");
       name.className = "gift-item-name";
-      if (inlineAction) {
-        name.type = "button";
-        name.dataset.memo = gift.id;
-        name.setAttribute("aria-haspopup", "dialog");
-        name.setAttribute("aria-label", gift.name + (memo ? " แก้ไขหมายเหตุ" : " เพิ่มหมายเหตุ"));
-      }
       const title = document.createElement("span");
       title.textContent = gift.name;
-      const heading = document.createElement("span");
-      heading.className = "gift-item-heading";
-      heading.append(title);
-      if (inlineAction) {
-        const noteLabel = document.createElement("span");
-        noteLabel.className = "gift-note-label";
-        noteLabel.dataset.saved = String(Boolean(memo));
-        noteLabel.textContent = memo ? "มีหมายเหตุ" : "หมายเหตุ";
-        noteLabel.setAttribute("aria-hidden", "true");
-        heading.append(noteLabel);
-      }
-      name.append(heading);
+      name.append(title);
       if (memo) {
         const preview = document.createElement("span");
         preview.className = "gift-note-preview";
         preview.textContent = memo;
         preview.id = "note-" + gift.id;
-        if (inlineAction) name.setAttribute("aria-describedby", preview.id);
         name.append(preview);
       }
       row.append(name);
-      if (active && noteLayout === "icon") {
+      if (active) {
         row.classList.add("with-note-icon");
         const noteButton = document.createElement("button");
         noteButton.type = "button";
@@ -277,9 +256,6 @@ function renderStep() {
     <section class="panel" aria-labelledby="gift-title">
       <h3 id="gift-title" class="panel-title">ของแถม</h3>
       <div class="panel-body">
-        ${noteLayout === "manager"
-          ? '<div class="note-manager-bar"><button type="button" id="open-note-manager" aria-haspopup="dialog">จัดการหมายเหตุ</button></div>'
-          : ""}
         <div class="gift-grid" id="step-gifts"></div><p class="empty" hidden></p>
         <button type="button" class="outline full" data-go="picker"><img src="assets/add.svg" alt=""> เพิ่มของแถม</button>
       </div>
@@ -287,7 +263,6 @@ function renderStep() {
     </section>` + accessoryOverview;
   fillGrid(get("step-gifts"), gifts.filter(gift => visibleOnStep.has(gift.id)), "edit", selected);
   get("total").textContent = countText(selected.size);
-  updateNoteManagerAction();
   action.textContent = "ดูสรุปรายการจอง";
 }
 
@@ -368,21 +343,11 @@ document.addEventListener("click", event => {
   const navigation = event.target.closest("[data-go]");
   const reference = event.target.closest("[data-reference]");
   const memo = event.target.closest("[data-memo]");
-  const layout = event.target.closest("[data-note-layout]");
-  if (layout) {
-    noteLayout = layout.dataset.noteLayout;
-    document.querySelectorAll("[data-note-layout]").forEach(button => {
-      button.setAttribute("aria-pressed", String(button === layout));
-    });
-    go("step", false);
-  } else if (event.target.id === "open-note-manager") {
-    openNoteManager();
-  } else if (navigation) {
+  if (navigation) {
     go(navigation.dataset.go);
   } else if (reference) {
     showReference(reference.dataset.reference);
   } else if (memo) {
-    if (noteManager.open) noteManager.close();
     editingGift = gifts.find(gift => gift.id === memo.dataset.memo);
     const existing = memos.get(editingGift.id) || "";
     get("memo-heading").textContent = existing ? "แก้ไขหมายเหตุของแถม" : "เพิ่มหมายเหตุของแถม";
@@ -417,7 +382,6 @@ screen.addEventListener("change", event => {
     checkbox.closest(".gift").replaceWith(giftCard(gift, "edit", selected));
     get("edit-" + id).focus();
     get("total").textContent = countText(selected.size);
-    updateNoteManagerAction();
   }
 });
 
@@ -430,31 +394,6 @@ function updateMemoAction() {
   get("clear-remark").hidden = memoValue.value.length === 0;
 }
 
-function updateNoteManagerAction() {
-  const button = get("open-note-manager");
-  if (!button) return;
-  const count = [...selected].filter(id => memos.has(id)).length;
-  button.textContent = count ? "จัดการหมายเหตุ (" + count + ")" : "จัดการหมายเหตุ";
-  button.disabled = selected.size === 0;
-}
-
-function openNoteManager() {
-  const buttons = gifts.filter(gift => selected.has(gift.id)).map(gift => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "note-manager-item";
-    button.dataset.memo = gift.id;
-    const name = document.createElement("strong");
-    name.textContent = gift.name;
-    const detail = document.createElement("span");
-    detail.textContent = memos.get(gift.id) || "เพิ่มหมายเหตุ";
-    button.append(name, detail);
-    return button;
-  });
-  get("note-manager-list").replaceChildren(...buttons);
-  openNoteSheet(noteManager);
-}
-
 memoValue.addEventListener("input", updateMemoAction);
 get("clear-remark").addEventListener("click", () => {
   memoValue.value = "";
@@ -462,17 +401,11 @@ get("clear-remark").addEventListener("click", () => {
   memoValue.focus({ preventScroll: true });
 });
 get("cancel-memo").addEventListener("click", () => dialog.close());
-get("close-note-manager").addEventListener("click", () => noteManager.close());
-dialog.addEventListener("close", () => {
-  if (noteLayout === "manager") get("open-note-manager")?.focus({ preventScroll: true });
-});
-
 function refreshEditedGift(gift) {
   if (current === "step") {
     const checkbox = get("edit-" + gift.id);
     checkbox.closest(".gift").replaceWith(giftCard(gift, "edit", selected));
-    updateNoteManagerAction();
-    const target = screen.querySelector('[data-memo="' + gift.id + '"]') || get("open-note-manager");
+    const target = screen.querySelector('[data-memo="' + gift.id + '"]');
     target?.focus({ preventScroll: true });
   } else if (current === "summary" || current === "detail") {
     renderReview();

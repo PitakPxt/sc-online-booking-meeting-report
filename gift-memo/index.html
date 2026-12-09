@@ -22,14 +22,6 @@
           <button type="button" data-go="detail">รายละเอียดใบจอง</button>
         </nav>
       </div>
-      <div class="gallery-control-group gallery-ideas">
-        <h2 id="gallery-ideas-label">ไอเดียการเพิ่มหมายเหตุ</h2>
-        <div class="note-layout-options" role="group" aria-labelledby="gallery-ideas-label">
-          <button type="button" data-note-layout="icon" aria-pressed="true">ไอคอนท้ายแถว</button>
-          <button type="button" data-note-layout="manager" aria-pressed="false">ปุ่มรวมเหนือรายการ</button>
-          <button type="button" data-note-layout="inline" aria-pressed="false">ป้ายข้างชื่อเดิม</button>
-        </div>
-      </div>
     </div>
   </header>
   <main class="gallery">
@@ -54,23 +46,8 @@
         <button type="button" data-reference="picker">ก่อนเพิ่ม</button>
         <button type="button" data-reference="picker-selected">หลังเลือกเพิ่ม</button>
       </div>
-
     </aside>
   </main>
-  <dialog id="note-manager" class="note-sheet" aria-labelledby="note-manager-title">
-    <div class="memo-sheet-body">
-      <header class="note-sheet-header">
-        <div>
-          <h2 id="note-manager-title">จัดการหมายเหตุของแถม</h2>
-          <p class="note-sheet-description">เลือกรายการที่ต้องการเพิ่มหรือแก้หมายเหตุ</p>
-        </div>
-        <button type="button" class="note-sheet-close" id="close-note-manager" aria-label="ปิดแผงจัดการหมายเหตุ">
-          <img src="assets/sheet-close.svg" alt="">
-        </button>
-      </header>
-      <div id="note-manager-list"></div>
-    </div>
-  </dialog>
   <dialog id="memo-dialog" class="note-sheet" aria-labelledby="memo-heading" aria-describedby="memo-item">
     <form id="memo-form">
       <div class="memo-sheet-body">

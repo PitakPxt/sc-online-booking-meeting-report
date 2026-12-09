@@ -39,17 +39,8 @@ button { cursor: pointer; min-height: 44px; border-radius: 8px; }
 }
 .gallery-control-group h2 { margin-bottom: 7px; font-size: 14px; color: var(--navy); }
 .gallery-control-group nav { display: flex; flex-wrap: wrap; gap: 8px; }
-.gallery-ideas { background: #e1eaf7; border-color: #cfdbed; }
 nav button, [data-reference] { background: var(--surface); border: 1px solid var(--line); padding: 5px 12px; }
 nav button[aria-current="page"], [data-reference][aria-pressed="true"] { background: var(--navy); color: white; border-color: var(--navy); }
-.note-layout-options { display: flex; flex-wrap: wrap; gap: 6px; }
-.note-layout-options button {
-  padding: 5px 12px; border: 1px solid #c8d7ec; color: var(--muted);
-  background: #f7faff; border-radius: 24px; font-size: 13px;
-}
-.note-layout-options button[aria-pressed="true"] {
-  color: #2056aa; background: #edf5ff; border-color: #2c65c2; font-weight: 700;
-}
 .gallery { display: grid; gap: 18px; align-items: start; }
 .prototype, .reference { min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .prototype { background: var(--canvas); }
@@ -144,10 +135,6 @@ body:has(.note-sheet[open]) .prototype::after {
 .note-sheet-description {
   margin-top: 4px; color: var(--sc-secondary); font-size: 14px; line-height: 20px; overflow-wrap: anywhere;
 }
-.note-sheet-close {
-  display: grid; place-items: center; width: 44px; border: 0; background: transparent; border-radius: 50%;
-}
-.note-sheet-close:hover, .note-sheet-close:focus-visible { background: var(--canvas); }
 .memo-sheet-body label { color: var(--sc-secondary); font-size: 16px; font-weight: 700; line-height: 24px; }
 .remark-field {
   display: flex; align-items: center; gap: 4px; min-height: 38px; margin-top: 4px;
@@ -279,7 +266,6 @@ body:has(.note-sheet[open]) .prototype::after {
 .gift input:checked { background-image: url("assets/checkbox-on.svg"); }
 .gift-check { opacity: .8; flex: none; }
 .gift-check, .gift input { flex-shrink: 0; }
-.gift-note-hint { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
 .gift-edit-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; }
 .gift-edit-row.with-note-icon { grid-template-columns: 44px minmax(0, 1fr) 44px; }
 .gift-note-icon {
@@ -287,35 +273,12 @@ body:has(.note-sheet[open]) .prototype::after {
 }
 .gift-note-icon:hover { background: var(--canvas); }
 .gift-note-icon svg { width: 18px; height: 18px; }
-.note-manager-bar { display: flex; justify-content: flex-end; margin-bottom: 4px; }
-.note-manager-bar button {
-  padding: 3px 12px; border: 1px solid #aac2e8; background: white; color: #2056aa; font-weight: 700;
-}
-.note-manager-bar button:disabled { opacity: .55; cursor: default; }
-#note-manager-list { display: grid; margin-top: 8px; }
-.note-manager-item {
-  display: grid; gap: 2px; text-align: left; padding: 8px; border: 0; border-bottom: 1px solid var(--line);
-  background: white; word-break: break-word;
-}
-.note-manager-item:hover, .note-manager-item:focus-visible { background: var(--light-blue); }
-.note-manager-item span {
-  min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
-  color: var(--muted); font-size: 13px;
-}
 .gift-edit-row .gift-toggle { justify-content: center; }
 .gift-item-name {
   min-width: 0; min-height: 44px; display: grid; align-content: center; justify-items: start;
   gap: 1px; padding: 5px 4px; border: 0; background: transparent; text-align: start;
   font-weight: 500; overflow-wrap: anywhere;
 }
-.gift-item-heading { display: flex; align-items: baseline; gap: 6px; max-width: 100%; }
-.gift-item-heading > span:first-child { min-width: 0; }
-.gift-note-label {
-  flex: none; white-space: nowrap; padding: 2px 6px; border: 1px solid #aac2e8;
-  border-radius: 6px; color: #2056aa; font-size: 12px; font-weight: 700;
-}
-.gift-note-label[data-saved="true"] { background: #e1eeff; }
-button.gift-item-name:hover, button.gift-item-name:focus-visible { background: #eaf2ff; }
 .gift-note-preview {
   display: block; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis;
   white-space: nowrap; color: var(--muted); font-size: 13px;
@@ -342,7 +305,5 @@ button.gift-item-name:hover, button.gift-item-name:focus-visible { background: #
   .gift-note-read { margin-left: 28px; }
   .gift-edit-row { grid-template-columns: 36px minmax(0, 1fr); }
   .gift-edit-row.with-note-icon { grid-template-columns: 32px minmax(0, 1fr) 44px; }
-  .gift-item-heading { gap: 4px; }
-  .gift-note-label { padding-inline: 4px; }
   .picker-results { padding: 8px; }
 }
