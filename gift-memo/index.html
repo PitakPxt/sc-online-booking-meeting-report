@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>หมายเหตุของแถม | SC Online Booking</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <header class="gallery-header">
+    <p class="project">SC Online Booking · Wireframe Gallery</p>
+    <h1>หมายเหตุของแถม</h1>
+    <p>ลองเลือกของแถม กรอกหมายเหตุรายรายการ แล้วตรวจผลในใบจองตัวอย่าง</p>
+    <div class="gallery-controls">
+      <div class="gallery-control-group">
+        <h2 id="gallery-screens-label">หน้าจอต้นแบบ</h2>
+        <nav aria-labelledby="gallery-screens-label">
+          <button type="button" data-go="step">อุปกรณ์ตกแต่ง</button>
+          <button type="button" data-go="picker">เพิ่มของแถม</button>
+          <button type="button" data-go="summary">สรุปรายการจอง</button>
+          <button type="button" data-go="detail">รายละเอียดใบจอง</button>
+        </nav>
+      </div>
+      <div class="gallery-control-group gallery-ideas">
+        <h2 id="gallery-ideas-label">ไอเดียการเพิ่มหมายเหตุ</h2>
+        <div class="note-layout-options" role="group" aria-labelledby="gallery-ideas-label">
+          <button type="button" data-note-layout="icon" aria-pressed="true">ไอคอนท้ายแถว</button>
+          <button type="button" data-note-layout="manager" aria-pressed="false">ปุ่มรวมเหนือรายการ</button>
+          <button type="button" data-note-layout="inline" aria-pressed="false">ป้ายข้างชื่อเดิม</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="gallery">
+    <article class="prototype" aria-label="ต้นแบบแบบโต้ตอบ">
+      <header class="app-bar">
+        <button type="button" id="back" hidden><img src="assets/back.svg" alt=""> ย้อนกลับ</button>
+        <h2 id="screen-title" tabindex="-1"></h2>
+      </header>
+      <ol id="steps" class="steps" aria-label="ขั้นตอนสร้างใบจอง">
+        <li>เลือกรถยนต์</li><li>ข้อมูลลูกค้า</li><li>อุปกรณ์ตกแต่ง</li><li>รายละเอียดการจอง</li><li>สรุปรายการจอง</li>
+      </ol>
+      <div id="screen"></div>
+      <footer class="app-footer">
+        <button type="button" id="action" class="primary"></button>
+      </footer>
+    </article>
+    <aside class="reference" aria-labelledby="reference-title">
+      <h2 id="reference-title">หน้าจอปัจจุบันใน Figma</h2>
+      <p id="reference-caption"></p>
+      <a id="reference-link" target="_blank" rel="noopener">เปิดเฟรมใน Figma ↗</a>
+      <div id="picker-references" hidden>
+        <button type="button" data-reference="picker">ก่อนเพิ่ม</button>
+        <button type="button" data-reference="picker-selected">หลังเลือกเพิ่ม</button>
+      </div>
+
+    </aside>
+  </main>
+  <dialog id="note-manager" class="note-sheet" aria-labelledby="note-manager-title">
+    <div class="memo-sheet-body">
+      <header class="note-sheet-header">
+        <div>
+          <h2 id="note-manager-title">จัดการหมายเหตุของแถม</h2>
+          <p class="note-sheet-description">เลือกรายการที่ต้องการเพิ่มหรือแก้หมายเหตุ</p>
+        </div>
+        <button type="button" class="note-sheet-close" id="close-note-manager" aria-label="ปิดแผงจัดการหมายเหตุ">
+          <img src="assets/sheet-close.svg" alt="">
+        </button>
+      </header>
+      <div id="note-manager-list"></div>
+    </div>
+  </dialog>
+  <dialog id="memo-dialog" class="note-sheet" aria-labelledby="memo-heading" aria-describedby="memo-item">
+    <form id="memo-form">
+      <div class="memo-sheet-body">
+        <header class="note-sheet-header">
+          <div>
+            <h2 id="memo-heading">เพิ่มหมายเหตุของแถม</h2>
+            <p class="note-sheet-description" id="memo-item"></p>
+          </div>
+        </header>
+        <label for="memo-value">หมายเหตุ</label>
+        <div class="remark-field">
+          <input id="memo-value" type="text" maxlength="50" aria-description="กรอกได้ไม่เกิน 50 ตัวอักษร" autofocus>
+          <button type="button" id="clear-remark" aria-label="ล้างข้อความหมายเหตุ" hidden>
+            <img src="assets/remark-clear.svg" alt="">
+          </button>
+          <span id="remark-count" aria-hidden="true">0/50</span>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="outline" id="cancel-memo">ยกเลิก</button>
+        <button type="submit" class="primary" id="save-memo">บันทึก</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="status" id="status-toast" hidden>
+    <img src="assets/notice-info.svg" alt="">
+    <span id="status" role="status"></span>
+    <button type="button" id="undo-memo" hidden>เลิกทำ</button>
+  </div>
+</body>
+</html>
