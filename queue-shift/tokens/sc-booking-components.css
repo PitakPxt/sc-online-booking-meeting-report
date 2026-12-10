@@ -1,0 +1,380 @@
+/*
+ * SC Online Booking — base component classes built only from sc-booking-tokens.css.
+ * Mirrors Figma ❖ BASE COMPONENTS (Buttons, Inputs, Chips, Toast, Bottomsheet).
+ * Icons: vuesax set in ./icons (use <svg><use href="#i-add"/></svg> with the inline sprite).
+ * Load after sc-booking-tokens.css.
+ */
+
+.sc-icon { width: 1em; height: 1em; flex: none; display: block; }
+
+/* ---------- Button ---------- */
+.sc-btn {
+  --h: var(--sc-btn-h-m); --px: var(--sc-btn-px-m); --ic: var(--sc-btn-icon-m);
+  display: inline-flex; align-items: center; justify-content: center;
+  height: var(--h); padding: 0 var(--px);
+  border: 0; border-radius: var(--sc-btn-radius);
+  font: var(--sc-btn-font-m);
+  background: transparent; color: var(--sc-grey-800);
+  cursor: pointer; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.sc-btn > span { padding: 0 var(--sc-btn-label-px); }
+.sc-btn .sc-icon { width: var(--ic); height: var(--ic); }
+.sc-btn:focus-visible { outline: 3px solid var(--sc-sky-400); outline-offset: 2px; }
+.sc-btn:disabled { cursor: not-allowed; }
+.sc-btn--block { display: flex; width: 100%; }
+
+.sc-btn--xs { --h: var(--sc-btn-h-xs); --px: var(--sc-btn-px-xs); --ic: var(--sc-btn-icon-xs); font: var(--sc-btn-font-xs); }
+.sc-btn--s  { --h: var(--sc-btn-h-s);  --px: var(--sc-btn-px-s);  --ic: var(--sc-btn-icon-s);  font: var(--sc-btn-font-s); }
+.sc-btn--l  { --h: var(--sc-btn-h-l);  --px: var(--sc-btn-px-l);  --ic: var(--sc-btn-icon-l);  font: var(--sc-btn-font-l); }
+.sc-btn--xl { --h: var(--sc-btn-h-xl); --px: var(--sc-btn-px-xl); --ic: var(--sc-btn-icon-xl); font: var(--sc-btn-font-xl); }
+
+/* Primary */
+.sc-btn--primary { background: var(--sc-btn-primary-bg); color: var(--sc-text-white); }
+.sc-btn--primary:active, .sc-btn--primary.is-pressed { background: var(--sc-btn-primary-bg-pressed); }
+.sc-btn--primary:disabled { background: var(--sc-btn-primary-bg); opacity: var(--sc-btn-primary-disabled-opacity); }
+.sc-btn--primary-outline { color: var(--sc-btn-primary-outline); box-shadow: inset 0 0 0 1px var(--sc-btn-primary-outline); }
+.sc-btn--primary-outline:active, .sc-btn--primary-outline.is-pressed { background: var(--sc-btn-primary-outline-pressed-bg); }
+.sc-btn--primary-outline:disabled { color: var(--sc-btn-primary-outline-disabled); box-shadow: inset 0 0 0 1px var(--sc-btn-primary-outline-disabled); background: transparent; }
+.sc-btn--primary-ghost { --px: var(--sc-btn-ghost-px); color: var(--sc-royal-blue-600); }
+.sc-btn--primary-ghost:active, .sc-btn--primary-ghost.is-pressed { color: var(--sc-btn-primary-ghost-pressed); }
+.sc-btn--primary-ghost:disabled { color: var(--sc-grey-400); }
+
+/* Grey */
+.sc-btn--grey-outline { color: var(--sc-btn-grey-text); box-shadow: inset 0 0 0 1px var(--sc-btn-grey-border); }
+.sc-btn--grey-outline:active, .sc-btn--grey-outline.is-pressed { background: var(--sc-btn-grey-pressed-bg); }
+.sc-btn--grey-outline:disabled { color: var(--sc-btn-grey-text-disabled); box-shadow: inset 0 0 0 1px var(--sc-btn-grey-border-disabled); background: transparent; }
+.sc-btn--grey-ghost { color: var(--sc-btn-grey-text); }
+.sc-btn--grey-ghost:active, .sc-btn--grey-ghost.is-pressed { background: var(--sc-btn-grey-pressed-bg); }
+.sc-btn--grey-ghost:disabled { color: var(--sc-btn-grey-text-disabled); }
+
+/* Destructive (narrower padding at XS/S/L in Figma) */
+.sc-btn--danger, .sc-btn--danger-outline, .sc-btn--danger-ghost { color: var(--sc-red-600); }
+.sc-btn--danger.sc-btn--xs, .sc-btn--danger-outline.sc-btn--xs { --px: var(--sc-btn-destructive-px-xs); }
+.sc-btn--danger.sc-btn--s,  .sc-btn--danger-outline.sc-btn--s  { --px: var(--sc-btn-destructive-px-s); }
+.sc-btn--danger.sc-btn--l,  .sc-btn--danger-outline.sc-btn--l  { --px: var(--sc-btn-destructive-px-l); }
+.sc-btn--danger { background: var(--sc-btn-destructive-bg); color: var(--sc-text-white); }
+.sc-btn--danger:disabled { background: var(--sc-btn-destructive-bg-disabled); }
+.sc-btn--danger-outline { box-shadow: inset 0 0 0 1px var(--sc-btn-destructive-border); }
+.sc-btn--danger-outline:active, .sc-btn--danger-outline.is-pressed, .sc-btn--danger-ghost:active, .sc-btn--danger-ghost.is-pressed { background: var(--sc-btn-destructive-pressed-bg); }
+.sc-btn--danger-outline:disabled, .sc-btn--danger-ghost:disabled { color: var(--sc-red-200); background: transparent; }
+
+/* ---------- Input ---------- */
+.sc-field { display: flex; flex-direction: column; gap: var(--sc-input-gap); min-width: 0; }
+.sc-field__label { font: var(--sc-input-label-font); color: var(--sc-input-label); }
+.sc-field__box {
+  display: flex; align-items: center; gap: 4px;
+  height: var(--sc-input-h); padding: var(--sc-input-pad);
+  border: 1px solid var(--sc-input-border); border-radius: var(--sc-input-radius);
+  background: var(--sc-input-bg);
+}
+.sc-field__box input {
+  flex: 1; min-width: 0; height: 24px; padding: 0 var(--sc-input-text-px);
+  border: 0; outline: 0; background: transparent;
+  font: var(--sc-input-font); color: var(--sc-input-value); caret-color: var(--sc-royal-blue-600);
+}
+.sc-field__box input::placeholder { color: var(--sc-input-placeholder); }
+.sc-field__box:focus-within { border-color: var(--sc-input-border-focus); }
+.sc-field__hint { display: flex; align-items: center; gap: 4px; padding: 0 4px; font: var(--sc-input-hint-font); color: var(--sc-input-hint); }
+.sc-field__hint .sc-icon { width: var(--sc-input-hint-icon); height: var(--sc-input-hint-icon); }
+.sc-field--disabled .sc-field__box, .sc-field--readonly .sc-field__box { background: var(--sc-input-bg-disabled); }
+.sc-field--error .sc-field__box { border-color: var(--sc-input-border-error); }
+.sc-field--error .sc-field__hint { color: var(--sc-input-hint-error); }
+
+/* ---------- Chip ---------- */
+.sc-chip {
+  --ic: var(--sc-chip-icon-m);
+  display: inline-flex; align-items: center; gap: 2px;
+  height: var(--sc-chip-h-m); padding: var(--sc-chip-pad-m);
+  border-radius: var(--sc-chip-radius);
+  font: var(--sc-chip-font-m);
+  color: var(--sc-grey-800); background: var(--sc-grey-100);
+  white-space: nowrap;
+}
+.sc-chip > span { padding: 0 var(--sc-chip-label-px); }
+.sc-chip .sc-icon { width: var(--ic); height: var(--ic); }
+.sc-chip--xs { height: var(--sc-chip-h-xs); padding: var(--sc-chip-pad-xs); font: var(--sc-chip-font-xs); --ic: var(--sc-chip-icon-xs); }
+.sc-chip--s  { height: var(--sc-chip-h-s);  padding: var(--sc-chip-pad-s);  font: var(--sc-chip-font-s);  --ic: var(--sc-chip-icon-s); }
+.sc-chip--l  { height: var(--sc-chip-h-l);  padding: var(--sc-chip-pad-l);  font: var(--sc-chip-font-l);  --ic: var(--sc-chip-icon-l); gap: 4px; }
+.sc-chip--outline { background: transparent; box-shadow: inset 0 0 0 1px var(--sc-grey-100); }
+.sc-chip--royal { background: var(--sc-royal-blue-100); color: var(--sc-royal-blue-600); }
+.sc-chip--royal.sc-chip--outline { background: var(--sc-royal-blue-50); box-shadow: inset 0 0 0 1px var(--sc-royal-blue-200); }
+.sc-chip--success { background: var(--sc-green-100); color: var(--sc-green-600); }
+.sc-chip--success.sc-chip--outline { background: var(--sc-green-50); box-shadow: inset 0 0 0 1px var(--sc-green-200); }
+.sc-chip--warning { background: var(--sc-yellow-100); color: var(--sc-yellow-800); }
+.sc-chip--warning .sc-icon { color: var(--sc-yellow-600); }
+.sc-chip--error { background: var(--sc-red-100); color: var(--sc-red-800); }
+.sc-chip--error .sc-icon { color: var(--sc-red-600); }
+.sc-chip--file { background: var(--sc-royal-blue-50); color: var(--sc-royal-blue-600); }
+
+/* ---------- Toast ---------- */
+.sc-toast {
+  display: flex; align-items: center;
+  min-height: var(--sc-toast-h); padding: var(--sc-toast-pad);
+  border-radius: var(--sc-toast-radius);
+  font: var(--sc-toast-font);
+}
+.sc-toast > span { flex: 1; padding: 0 var(--sc-toast-label-px); }
+.sc-toast .sc-icon { width: var(--sc-toast-icon); height: var(--sc-toast-icon); }
+.sc-toast--info    { background: var(--sc-sky-50);    color: var(--sc-royal-blue-800); } .sc-toast--info .sc-icon    { color: var(--sc-royal-blue-600); }
+.sc-toast--success { background: var(--sc-green-50);  color: var(--sc-green-800); }      .sc-toast--success .sc-icon { color: var(--sc-green-600); }
+.sc-toast--warning { background: var(--sc-yellow-50); color: var(--sc-yellow-800); }     .sc-toast--warning .sc-icon { color: var(--sc-yellow-600); }
+.sc-toast--error   { background: var(--sc-red-50);    color: var(--sc-red-600); }
+.sc-toast--solid-grey    { background: var(--sc-grey-800);  color: var(--sc-text-white); }
+.sc-toast--solid-success { background: var(--sc-green-600); color: var(--sc-text-white); }
+.sc-toast--solid-warning { background: var(--sc-yellow-400); color: var(--sc-text-white); }
+.sc-toast--text { min-height: 0; padding: 0; background: none; font: var(--sc-toast-textonly-font); }
+.sc-toast--text .sc-icon { width: var(--sc-toast-textonly-icon); height: var(--sc-toast-textonly-icon); }
+.sc-toast--text.sc-toast--grey { color: var(--sc-grey-600); } .sc-toast--text.sc-toast--grey .sc-icon { color: var(--sc-grey-400); }
+
+/* ---------- Bottom sheet ---------- */
+.sc-sheet {
+  display: flex; flex-direction: column; gap: var(--sc-sheet-gap);
+  padding: var(--sc-sheet-padding);
+  border-radius: var(--sc-sheet-radius) var(--sc-sheet-radius) 0 0;
+  background: var(--sc-sheet-bg); box-shadow: var(--sc-sheet-shadow);
+}
+.sc-sheet__header { display: flex; flex-direction: column; gap: var(--sc-sheet-header-gap); padding: var(--sc-sheet-header-pad); text-align: center; }
+.sc-sheet__title { margin: 0; font: var(--sc-sheet-title-font); color: var(--sc-text-primary); }
+.sc-sheet__desc { margin: 0; font: var(--sc-sheet-desc-font); color: var(--sc-sheet-desc); }
+.sc-sheet__cta { display: flex; flex-direction: column; gap: var(--sc-sheet-cta-gap); padding: var(--sc-sheet-cta-pad); }
+.sc-sheet__home { height: 28px; display: grid; place-items: center; margin: 0 -16px; }
+.sc-sheet__home::before { content: ""; width: 134px; height: 5px; border-radius: 100px; background: var(--sc-home-indicator); }
+
+/* ---------- Checkbox & radio — Checkbox 14:15089, Radio 14:14944 ----------
+   <label class="sc-check"><input type="checkbox"><span>ข้อความ</span></label>
+   <label class="sc-check sc-check--radio"><input type="radio" name="x"><span>ข้อความ</span></label>
+   Add .is-hover to preview the hover halo. */
+.sc-check { display: inline-flex; align-items: center; gap: 0; font: var(--sc-check-label-font); color: var(--sc-text-primary); cursor: pointer; }
+.sc-check > span { padding: 0 var(--sc-check-label-px); }
+.sc-check input {
+  appearance: none; margin: 0; flex: none; cursor: inherit;
+  width: var(--sc-check-hit); height: var(--sc-check-hit); border-radius: 50%;
+  display: grid; place-items: center; background: transparent;
+}
+.sc-check input::before {
+  content: ""; width: var(--sc-check-box); height: var(--sc-check-box); box-sizing: border-box;
+  border: 1.5px solid var(--sc-check-border); border-radius: var(--sc-check-radius);
+  background: var(--sc-shade-000) center / 100% no-repeat;
+}
+.sc-check input:checked::before, .sc-check input[type="checkbox"]:indeterminate::before { border-color: var(--sc-check-on); background-color: var(--sc-check-on); }
+.sc-check input[type="checkbox"]:checked::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20'%3E%3Cpath fill='%23fff' d='M16.615 10.495L11.865 15.245C11.695 15.415 11.475 15.495 11.245 15.495C11.025 15.495 10.805 15.415 10.635 15.245L8.255 12.875C7.915 12.525 7.915 11.975 8.255 11.635C8.595 11.295 9.155 11.295 9.495 11.635L11.245 13.385L15.375 9.255C15.715 8.915 16.275 8.915 16.615 9.255C16.955 9.605 16.955 10.155 16.615 10.495Z'/%3E%3C/svg%3E");
+}
+.sc-check input[type="checkbox"]:indeterminate::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20'%3E%3Cpath fill='%23fff' d='M15 13H9C8.44772 13 8 12.5523 8 12C8 11.4477 8.44772 11 9 11H15C15.5523 11 16 11.4477 16 12C16 12.5523 15.5523 13 15 13Z'/%3E%3C/svg%3E");
+}
+.sc-check--radio input::before { border-radius: 50%; }
+.sc-check--radio input:checked::before {
+  border-width: 1px; background-color: var(--sc-shade-000);
+  background-image: radial-gradient(circle, var(--sc-check-on) 0 calc(var(--sc-radio-dot) / 2), transparent calc(var(--sc-radio-dot) / 2 + 0.5px));
+}
+.sc-check.is-hover input, .sc-check input:hover:not(:disabled) { background: var(--sc-check-hover-off); }
+.sc-check.is-hover input:checked, .sc-check input:checked:hover:not(:disabled),
+.sc-check.is-hover input[type="checkbox"]:indeterminate { background: var(--sc-check-hover-on); }
+.sc-check--radio.is-hover input:checked, .sc-check--radio input:checked:hover:not(:disabled) { background: var(--sc-radio-hover-on); }
+.sc-check input:focus-visible { outline: 2px solid var(--sc-check-on); outline-offset: -2px; }
+.sc-check:has(input:disabled) { color: var(--sc-text-disable); cursor: not-allowed; }
+.sc-check input:disabled::before { border-color: var(--sc-check-off-disabled); }
+.sc-check input:disabled:checked::before, .sc-check input[type="checkbox"]:disabled:indeterminate::before { border-color: var(--sc-check-on-disabled); background-color: var(--sc-check-on-disabled); }
+.sc-check--radio input:disabled:checked::before { background-color: var(--sc-shade-000); background-image: radial-gradient(circle, var(--sc-check-on-disabled) 0 7px, transparent 7.5px); }
+/* Read only (radio): text stays dark, control cannot change */
+.sc-check--readonly { cursor: default; pointer-events: none; }
+.sc-check--readonly input:not(:checked)::before { background-color: var(--sc-grey-50); border-color: var(--sc-grey-100); }
+
+/* ---------- Switch — 40000346:25587 ----------
+   <label class="sc-switch"><input type="checkbox" role="switch"><span>ข้อความ</span></label> */
+.sc-switch { display: inline-flex; align-items: center; gap: var(--sc-switch-label-gap); font: var(--sc-check-label-font); color: var(--sc-text-primary); cursor: pointer; }
+.sc-switch input {
+  appearance: none; margin: 0; flex: none; cursor: inherit; position: relative;
+  width: var(--sc-switch-w); height: var(--sc-switch-h); border-radius: 500px; background: var(--sc-switch-off);
+  transition: background-color .15s ease;
+}
+.sc-switch input::before {
+  content: ""; position: absolute; top: var(--sc-switch-pad); left: var(--sc-switch-pad);
+  width: var(--sc-switch-thumb); height: var(--sc-switch-thumb); border-radius: 50%; background: #fff;
+  transition: transform .15s ease;
+}
+.sc-switch input:checked { background: var(--sc-switch-on); }
+.sc-switch input:checked::before { transform: translateX(calc(var(--sc-switch-w) - var(--sc-switch-thumb) - var(--sc-switch-pad) * 2)); }
+.sc-switch input:focus-visible { outline: 2px solid var(--sc-switch-on); outline-offset: 2px; }
+.sc-switch:has(input:disabled) { color: var(--sc-text-disable); cursor: not-allowed; }
+.sc-switch input:disabled:not(:checked):not(:indeterminate) { opacity: var(--sc-switch-disabled-opacity); }
+.sc-switch input:disabled:checked, .sc-switch input:disabled:indeterminate { background: var(--sc-switch-on-disabled); }
+/* Indeterminate (set input.indeterminate = true in JS): blue track with a centred white bar */
+.sc-switch input:indeterminate { background: var(--sc-switch-on); }
+.sc-switch input:indeterminate::before {
+  top: calc(50% - var(--sc-switch-dash-h) / 2); left: calc(50% - var(--sc-switch-dash-w) / 2);
+  width: var(--sc-switch-dash-w); height: var(--sc-switch-dash-h); border-radius: 2px; background: var(--sc-shade-000); transform: none;
+}
+@media (prefers-reduced-motion: reduce) { .sc-switch input, .sc-switch input::before { transition: none; } }
+
+/* ---------- Option row & card selection — 10241:4908, 3424:35335 ----------
+   <label class="sc-option"><input type="radio" name="x"><span>ข้อความ</span></label>
+   <label class="sc-card-select"><input type="radio" name="y"><span class="sc-card-select__body"><b>หัวข้อ</b><small>คำอธิบาย</small></span></label>
+   .sc-card-select--check puts a solid check-circle on the right instead of a radio. */
+.sc-option, .sc-card-select {
+  display: flex; align-items: flex-start; gap: var(--sc-option-gap); box-sizing: border-box;
+  padding: var(--sc-option-pad); border: 1px solid var(--sc-card-selection-border);
+  border-radius: var(--sc-card-selection-radius); background: var(--sc-card-selection-bg);
+  cursor: pointer; color: var(--sc-text-primary);
+}
+.sc-option { min-height: var(--sc-option-h); align-items: center; font: var(--sc-check-label-font); }
+.sc-option > span { padding: 0 var(--sc-check-label-px); }
+.sc-option input, .sc-card-select input { appearance: none; margin: 0; flex: none; width: 28px; height: 28px; display: grid; place-items: center; cursor: inherit; }
+.sc-option input::before, .sc-card-select input::before {
+  content: ""; width: var(--sc-check-box); height: var(--sc-check-box); box-sizing: border-box; border-radius: 50%;
+  border: 1.5px solid var(--sc-check-border); background: var(--sc-shade-000);
+}
+.sc-option input:checked::before, .sc-card-select input:checked::before {
+  border: 1px solid var(--sc-check-on);
+  background-image: radial-gradient(circle, var(--sc-check-on) 0 7px, transparent 7.5px);
+}
+.sc-option:has(input:checked), .sc-card-select:has(input:checked) { border-color: var(--sc-card-selection-border-selected); }
+.sc-option:has(input:focus-visible), .sc-card-select:has(input:focus-visible) { outline: 2px solid var(--sc-check-on); outline-offset: 1px; }
+.sc-option--readonly, .sc-option--readonly:has(input:checked) { border-color: var(--sc-card-selection-border-readonly); pointer-events: none; }
+.sc-option:has(input:disabled), .sc-card-select:has(input:disabled) { color: var(--sc-text-disable); cursor: not-allowed; }
+.sc-option:has(input:disabled) input::before, .sc-card-select:has(input:disabled) input::before { border-color: var(--sc-check-off-disabled); }
+.sc-card-select:has(input:disabled:checked) { border-color: var(--sc-card-selection-border-readonly); }
+.sc-card-select input:disabled:checked::before { border-color: var(--sc-check-on-disabled); background-image: radial-gradient(circle, var(--sc-check-on-disabled) 0 7px, transparent 7.5px); }
+.sc-card-select__body { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: var(--sc-card-selection-label-pad); min-width: 0; }
+.sc-card-select__body b { font: var(--sc-card-selection-title-font); }
+.sc-card-select__body small { font: var(--sc-card-selection-desc-font); color: var(--sc-text-secondary); }
+.sc-card-select:has(input:checked) .sc-card-select__body b { color: var(--sc-check-on); }
+.sc-card-select:has(input:disabled) .sc-card-select__body small { color: var(--sc-text-disable); }
+.sc-card-select:has(input:disabled:checked) .sc-card-select__body b { color: var(--sc-royal-blue-200); }
+/* check style: icon on the right, hidden until selected */
+.sc-card-select--check input { order: 2; }
+.sc-card-select--check input::before { border: 0; background: none; }
+.sc-card-select--check input:checked::before {
+  border: 0; background: center / 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%232C65C2' d='M10 1.667C5.417 1.667 1.667 5.417 1.667 10s3.75 8.333 8.333 8.333 8.333-3.75 8.333-8.333S14.583 1.667 10 1.667Zm3.5 6.916-4 4c-.333.334-.833.334-1.167 0L6.5 10.75c-.333-.333-.333-.833 0-1.167.333-.333.833-.333 1.167 0l1.25 1.25 3.416-3.416c.334-.334.834-.334 1.167 0 .333.333.333.833 0 1.166Z'/%3E%3C/svg%3E");
+}
+.sc-card-select--check input:disabled:checked::before { opacity: .5; }
+
+/* ---------- Dropdown — list 3166:1878, item 38:1295, search 3017:164082 ---------- */
+.sc-dropdown {
+  display: flex; flex-direction: column; box-sizing: border-box;
+  padding: var(--sc-dropdown-pad); border-radius: var(--sc-dropdown-radius);
+  background: var(--sc-dropdown-bg); box-shadow: var(--sc-dropdown-shadow);
+}
+.sc-dropdown__list { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
+.sc-dropdown--divided .sc-dropdown__item + .sc-dropdown__item,
+.sc-dropdown--divided li + li { border-top: 1px solid var(--sc-dropdown-divider); }
+.sc-dropdown__item {
+  display: flex; align-items: center; gap: var(--sc-dropdown-item-gap); width: 100%; box-sizing: border-box;
+  min-height: var(--sc-dropdown-item-h); padding: var(--sc-dropdown-item-pad); border: 0; border-radius: var(--sc-dropdown-item-radius);
+  background: none; font: var(--sc-dropdown-item-font); color: var(--sc-text-primary); text-align: left; cursor: pointer;
+}
+.sc-dropdown--divided .sc-dropdown__item { border-radius: 0; }
+.sc-dropdown__item > span { flex: 1; padding: 0 4px; }
+.sc-dropdown__item:hover, .sc-dropdown__item.is-hover { background: var(--sc-dropdown-item-hover); }
+.sc-dropdown__item:focus-visible { outline: 2px solid var(--sc-check-on); outline-offset: -2px; }
+.sc-dropdown__item[aria-selected="true"] { color: var(--sc-dropdown-item-selected); }
+.sc-dropdown__item .sc-icon { width: 20px; height: 20px; }
+.sc-dropdown__item[aria-disabled="true"], .sc-dropdown__item:disabled { color: var(--sc-text-disable); cursor: not-allowed; background: none; }
+.sc-dropdown__item .sc-check { flex: 1; gap: 4px; font: inherit; color: inherit; }
+.sc-dropdown__item .sc-check input { width: 20px; height: 20px; }
+.sc-dropdown__search {
+  display: flex; align-items: center; gap: 4px; height: 40px; box-sizing: border-box; padding: 10px 12px;
+  border: 1px solid var(--sc-input-border); border-radius: var(--sc-radius-sm); background: var(--sc-input-bg);
+}
+.sc-dropdown__search:focus-within { border-color: var(--sc-input-border-focus); }
+.sc-dropdown__search .sc-icon { width: 20px; height: 20px; color: var(--sc-dropdown-search-icon); }
+.sc-dropdown__search input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 0 4px; background: none; font: var(--sc-type-body1); color: var(--sc-input-value); }
+.sc-dropdown__search input::placeholder { color: var(--sc-input-placeholder); }
+.sc-dropdown__footer { display: flex; gap: var(--sc-dropdown-footer-gap); padding: var(--sc-dropdown-footer-pad); }
+.sc-dropdown__footer .sc-btn { flex: 1; }
+
+/* ---------- Date & time picker — 281:13175 ---------- */
+.sc-picker-sheet { display: flex; flex-direction: column; gap: 16px; padding: var(--sc-picker-sheet-pad); border-radius: var(--sc-sheet-radius) var(--sc-sheet-radius) 0 0; background: #fff; box-shadow: var(--sc-sheet-shadow); }
+.sc-picker-sheet .sc-sheet__cta { flex-direction: row; }
+.sc-picker-sheet .sc-sheet__cta .sc-btn { flex: 1; }
+.sc-wheel { display: flex; flex-direction: column; gap: 1px; }
+.sc-wheel__row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.sc-wheel__row > * { display: grid; place-items: center; min-height: var(--sc-wheel-row-h); padding: var(--sc-wheel-row-pad); box-sizing: border-box; font: var(--sc-wheel-row-font); color: var(--sc-wheel-row-color); }
+.sc-wheel__row--edge { opacity: var(--sc-wheel-edge-opacity); }
+.sc-wheel__row--selected { border-radius: var(--sc-radius-sm); background: var(--sc-wheel-selected-bg); }
+.sc-wheel__row--selected > * { min-height: var(--sc-wheel-selected-h); padding: var(--sc-wheel-selected-pad); font: var(--sc-wheel-selected-font); color: var(--sc-text-primary); }
+.sc-calendar { display: flex; flex-direction: column; gap: var(--sc-calendar-gap); padding: var(--sc-calendar-pad); border-radius: var(--sc-calendar-radius); background: #fff; }
+.sc-calendar__head { display: flex; align-items: center; justify-content: space-between; }
+.sc-calendar__month { display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border: 0; border-radius: 6px; background: none; font: var(--sc-type-h4); color: var(--sc-text-primary); cursor: pointer; }
+.sc-calendar__month .sc-icon { width: 12px; height: 12px; }
+.sc-calendar__nav { display: flex; gap: 8px; }
+.sc-calendar__nav button { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--sc-text-primary); cursor: pointer; }
+.sc-calendar__nav .sc-icon { width: 24px; height: 24px; }
+.sc-calendar__grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 0; }
+.sc-calendar__wd { display: grid; place-items: center; height: 28px; font: var(--sc-type-body3); color: var(--sc-text-secondary); }
+.sc-date {
+  position: relative; display: grid; place-items: center; height: 40px; padding: 0; border: 0; background: none;
+  font: var(--sc-type-body2); color: var(--sc-date-text); cursor: pointer;
+}
+.sc-date::before { content: ""; position: absolute; width: var(--sc-date-dot); height: var(--sc-date-dot); border-radius: 50%; z-index: 0; }
+.sc-date > span { position: relative; z-index: 1; }
+.sc-date:hover::before, .sc-date.is-hover::before { background: var(--sc-date-hover-bg); }
+.sc-date--today { font-weight: 700; color: var(--sc-date-today); }
+.sc-date[aria-selected="true"] { color: #fff; }
+.sc-date[aria-selected="true"]::before { background: var(--sc-date-selected-bg); }
+.sc-date--in-range { background: linear-gradient(var(--sc-date-range-bg), var(--sc-date-range-bg)) center / 100% var(--sc-date-dot) no-repeat; }
+.sc-date:disabled { opacity: .5; cursor: not-allowed; }
+.sc-date:disabled::before { background: none; }
+.sc-date:focus-visible { outline: 2px solid var(--sc-check-on); outline-offset: -2px; border-radius: 50%; }
+.sc-time-cell { width: var(--sc-date-cell); height: var(--sc-date-cell); padding: 0; border: 0; border-radius: var(--sc-time-cell-radius); background: none; font: var(--sc-type-body2); color: var(--sc-date-text); cursor: pointer; }
+.sc-time-cell:hover, .sc-time-cell.is-hover { background: var(--sc-date-range-bg); }
+.sc-time-cell[aria-selected="true"] { background: var(--sc-date-selected-bg); color: var(--sc-shade-000); }
+.sc-time-cell:disabled { color: var(--sc-text-disable); background: none; cursor: not-allowed; }
+
+/* ---------- Stepper — booking stepper 40008214:630171 ----------
+   <ol class="sc-stepper"><li class="is-done">…</li><li aria-current="step">…</li><li>…</li></ol> */
+.sc-stepper { display: flex; margin: 0; padding: 0; list-style: none; counter-reset: sc-step; }
+.sc-stepper > li {
+  position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--sc-step-gap);
+  min-width: 0; text-align: center; font: var(--sc-step-font); color: var(--sc-step-default); counter-increment: sc-step;
+}
+.sc-stepper > li::before {
+  content: counter(sc-step); position: relative; z-index: 1; display: grid; place-items: center; box-sizing: border-box;
+  width: var(--sc-step-size); height: var(--sc-step-size); border-radius: 50%;
+  border: var(--sc-step-border) solid var(--sc-step-todo-border); background: var(--sc-shade-000); color: var(--sc-step-default);
+}
+.sc-stepper > li + li::after {
+  content: ""; position: absolute; top: calc(var(--sc-step-size) / 2 - var(--sc-step-trail) / 2); height: var(--sc-step-trail);
+  right: calc(50% + var(--sc-step-size) / 2); left: calc(-50% + var(--sc-step-size) / 2); background: var(--sc-step-todo-border);
+}
+.sc-stepper > li.is-done, .sc-stepper > li[aria-current="step"] { color: var(--sc-step-label-active); }
+.sc-stepper > li.is-done::before { border-color: var(--sc-step-done); background: var(--sc-step-done); color: var(--sc-shade-000); }
+.sc-stepper > li[aria-current="step"]::before { border-color: var(--sc-step-done); color: var(--sc-step-done); }
+.sc-stepper > li.is-done + li::after { background: var(--sc-step-done); }
+
+/* ---------- Empty state — dropdown 3166:1830 ----------
+   <div class="sc-empty"><img src="/design/tokens/illustrations/empty-search.svg" alt=""><b>ไม่พบ…</b><span>คำอธิบาย</span></div> */
+.sc-empty, .sc-dropdown__empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sc-empty-gap);
+  min-height: 120px; padding: 16px; box-sizing: border-box; text-align: center;
+  font: var(--sc-empty-desc-font); color: var(--sc-empty-text);
+}
+.sc-empty img, .sc-dropdown__empty img { width: var(--sc-empty-illustration); height: var(--sc-empty-illustration); }
+.sc-empty b, .sc-dropdown__empty b { font: var(--sc-empty-title-font); }
+
+/* ---------- Segmented toggle — Toggle 3561:6639 ----------
+   <div class="sc-segmented" role="radiogroup"><label><input type="radio" name="x" checked><span>ไฟแนนซ์</span></label>…</div> */
+.sc-segmented {
+  display: inline-flex; gap: var(--sc-segmented-gap); padding: var(--sc-segmented-pad);
+  border-radius: var(--sc-segmented-radius); background: var(--sc-segmented-bg); box-shadow: inset 0 0 0 1px var(--sc-segmented-bg);
+}
+.sc-segmented label { position: relative; cursor: pointer; }
+.sc-segmented input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+.sc-segmented span {
+  display: block; padding: var(--sc-segmented-item-pad); border-radius: var(--sc-segmented-item-radius);
+  font: var(--sc-segmented-font); color: var(--sc-segmented-off); white-space: nowrap;
+}
+.sc-segmented input:checked + span { background: var(--sc-segmented-item-bg); color: var(--sc-text-primary); box-shadow: var(--sc-segmented-item-shadow); }
+.sc-segmented input:focus-visible + span { outline: 2px solid var(--sc-check-on); outline-offset: 1px; }
+.sc-segmented input:disabled + span { color: var(--sc-text-disable); }
+.sc-segmented--block { display: flex; } .sc-segmented--block label { flex: 1; text-align: center; }
+
+/* ---------- Selection with tag — 40000281:39506 ----------
+   <label class="sc-check sc-check--radio"><input type="radio"><span class="sc-check__tag">กข 1234</span><span>ข้อความ</span></label> */
+.sc-check .sc-check__tag {
+  margin-right: var(--sc-check-tag-gap); padding: var(--sc-check-tag-pad);
+  border: 1px solid var(--sc-check-tag-border); border-radius: var(--sc-radius-lg); background: var(--sc-check-tag-bg);
+  font: var(--sc-check-tag-font); color: var(--sc-text-primary);
+}

@@ -1,0 +1,368 @@
+/*
+ * SC Online Booking — design tokens (CSS custom properties)
+ * Source: Figma BHbjDWZUiS41dJLQFLq2tU, pages ❖ FOUNDATIONS + ❖ BASE COMPONENTS
+ * Pulled: 2026-12-10. Keep in sync with sc-booking.tokens.json. Gaps: README.md
+ *
+ * Usage: <link rel="stylesheet" href="../design/tokens/sc-booking-tokens.css">
+ * Light theme only — the Figma file defines no dark mode.
+ */
+:root {
+  /* ---------- Core colors ---------- */
+  --sc-royal-blue-50: #eaf0f9;
+  --sc-royal-blue-100: #dde8fa;
+  --sc-royal-blue-200: #80a3da;
+  --sc-royal-blue-400: #5684ce;
+  --sc-royal-blue-600: #2c65c2; /* CI Royal Blue */
+  --sc-royal-blue-800: #12284e; /* CI Navy */
+
+  --sc-sky-50: #f1fafe;
+  --sc-sky-100: #e1f4fd;
+  --sc-sky-200: #bde9fa;
+  --sc-sky-400: #4bc9f1; /* CI Sky Blue */
+  --sc-sky-600: #0a8dbf;
+  --sc-sky-800: #0c5f80;
+
+  --sc-grey-50: #efeff4;
+  --sc-grey-100: #dbdce3;
+  --sc-grey-200: #bbbccc;
+  --sc-grey-400: #a0a2b7;
+  --sc-grey-600: #777999;
+  --sc-grey-800: #0c0f3f;
+
+  --sc-green-50: #f0fdf4;
+  --sc-green-100: #dcfce7;
+  --sc-green-200: #c7edda;
+  --sc-green-400: #5fcc96;
+  --sc-green-600: #35b475;
+  --sc-green-800: #18613c;
+
+  --sc-red-50: #fff1f1;
+  --sc-red-100: #ffd6d6;
+  --sc-red-200: #ffc3c3;
+  --sc-red-400: #f76868;
+  --sc-red-600: #de1d1d;
+  --sc-red-800: #9b1515;
+
+  --sc-yellow-50: #fffaeb;
+  --sc-yellow-100: #fff3d0;
+  --sc-yellow-200: #fee189;
+  --sc-yellow-400: #feba2b;
+  --sc-yellow-600: #e0a500;
+  --sc-yellow-800: #85570e;
+
+  --sc-shade-000: #fcfcfc;
+  --sc-shade-100: #11141b;
+
+  /* ---------- Theme (semantic) ---------- */
+  --sc-text-primary: var(--sc-grey-800);
+  --sc-text-secondary: var(--sc-grey-600);
+  --sc-text-tertiary: var(--sc-grey-400);
+  --sc-text-disable: var(--sc-grey-200);
+  --sc-text-white: var(--sc-shade-000);
+  --sc-text-link: var(--sc-royal-blue-600);
+  --sc-text-error: var(--sc-red-600);
+  --sc-text-warning: var(--sc-yellow-600);
+  --sc-text-success: var(--sc-green-600);
+
+  --sc-bg-default: var(--sc-shade-000);
+  --sc-bg-paper: var(--sc-grey-50);
+  --sc-bg-neutral: var(--sc-grey-100);
+  --sc-bg-overlay: #393b4666;
+
+  --sc-border-input: var(--sc-grey-100);
+  --sc-border-input-focus: var(--sc-royal-blue-600);
+  --sc-border-input-error: var(--sc-red-600);
+  --sc-border-divider: var(--sc-grey-100);
+  --sc-border-divider-light: var(--sc-grey-50);
+
+  --sc-action-active: var(--sc-grey-400);
+  --sc-action-hover: var(--sc-grey-50);
+  --sc-action-selected: var(--sc-grey-100);
+  --sc-action-focus: var(--sc-grey-100);
+  --sc-action-disabled: var(--sc-grey-200);
+  --sc-action-disabled-bg: var(--sc-grey-100);
+
+  --sc-divider: #919eab33;
+  --sc-backdrop: #161c247a;
+  --sc-paper-blur: #ffffffe5;
+  --sc-overlay-40: #67676780;
+  --sc-overlay-20: #393b464d;
+
+  /* ---------- Gradients ---------- */
+  --sc-gradient-deep-blue: linear-gradient(180deg, #287ae3 0%, #05388c 80%);
+  --sc-gradient-deep-blue-reverse: linear-gradient(180deg, #05388c 20%, #2c65c2 100%);
+
+  /* ---------- Typography ---------- */
+  --sc-font: "Noto Sans Thai", "Leelawadee UI", Tahoma, system-ui, sans-serif;
+  --sc-weight-regular: 400;
+  --sc-weight-medium: 500;
+  --sc-weight-semibold: 600;
+  --sc-weight-bold: 700;
+  --sc-weight-extrabold: 800;
+  /* font shorthand: weight size/line-height family */
+  --sc-type-h1: 700 28px/40px var(--sc-font);
+  --sc-type-h2: 700 24px/36px var(--sc-font);
+  --sc-type-h3: 700 20px/28px var(--sc-font);
+  --sc-type-h4: 700 16px/24px var(--sc-font);
+  --sc-type-h5: 700 14px/20px var(--sc-font);
+  --sc-type-h6: 700 12px/16px var(--sc-font);
+  --sc-type-subtitle1: 600 16px/24px var(--sc-font);
+  --sc-type-subtitle2: 600 14px/20px var(--sc-font);
+  --sc-type-subtitle3: 600 12px/16px var(--sc-font);
+  --sc-type-body1: 500 16px/24px var(--sc-font);
+  --sc-type-body2: 500 14px/20px var(--sc-font);
+  --sc-type-body3: 500 12px/14px var(--sc-font);
+  --sc-type-body4: 500 10px/14px var(--sc-font);
+  --sc-type-button1: 700 16px/24px var(--sc-font);
+  --sc-type-button2: 700 14px/20px var(--sc-font);
+  --sc-type-button3: 700 12px/16px var(--sc-font);
+  --sc-type-nav: 600 10px/14px var(--sc-font);
+
+  /* ---------- Spacing ---------- */
+  --sc-space-0: 0;
+  --sc-space-4: 4px;
+  --sc-space-8: 8px;
+  --sc-space-12: 12px;
+  --sc-space-16: 16px;
+  --sc-space-20: 20px;
+  --sc-space-24: 24px;
+  --sc-space-32: 32px;
+  --sc-space-44: 44px;
+
+  /* ---------- Radius ---------- */
+  --sc-radius-sm: 8px;
+  --sc-radius-md: 12px;
+  --sc-radius-lg: 24px;
+  --sc-radius-pill: 48px;
+  --sc-radius-full: 9999px;
+
+  /* ---------- Shadows ---------- */
+  --sc-shadow-1dp: 0 1px 2px 0 #a7a9b73d;
+  --sc-shadow-4dp: 0 4px 8px 0 #a7a9b73d;
+  --sc-shadow-8dp: 0 8px 16px 0 #a7a9b73d;
+  --sc-shadow-12dp: 0 12px 24px -4px #a7a9b73d;
+  --sc-shadow-16dp: 0 16px 32px -4px #a7a9b73d;
+  --sc-shadow-20dp: 0 20px 40px -4px #a7a9b73d;
+  --sc-shadow-24dp: 0 24px 48px 0 #a7a9b73d;
+  --sc-shadow-card: 0 12px 24px -4px #a7a9b733, 0 0 2px 0 #a7a9b74d;
+  --sc-shadow-card-top: 0 -4px 40px -8px #a7a9b714;
+  --sc-shadow-dropdown: -8px 20px 40px -4px #9da1b229, 0 0 2px 0 #9da1b214;
+  --sc-shadow-dialog: 0 16px 40px -8px #1e172214;
+  --sc-shadow-bottom: 0 -4px 24px -8px #a7a9b729, 0 -4px 16px 0 #a7a9b714;
+  --sc-shadow-float: 0 0 24px 0 #a7a9b714, 2px 4px 24px 0 #a7a9b729;
+  --sc-text-shadow-on-image: 1px 1px 1px #00000066;
+
+  /* ---------- Components (measured from Figma component sets) ---------- */
+  /* Button — Buttons 13:18493. Label frame adds 4px each side. */
+  --sc-btn-radius: var(--sc-radius-pill);
+  --sc-btn-h-xs: 28px;  --sc-btn-px-xs: 12px; --sc-btn-font-xs: var(--sc-type-button2); --sc-btn-icon-xs: 16px;
+  --sc-btn-h-s: 32px;   --sc-btn-px-s: 16px;  --sc-btn-font-s: var(--sc-type-button2);  --sc-btn-icon-s: 16px;
+  --sc-btn-h-m: 36px;   --sc-btn-px-m: 16px;  --sc-btn-font-m: var(--sc-type-button2);  --sc-btn-icon-m: 20px; /* variant named "M (40px)" measures 36px */
+  --sc-btn-h-l: 44px;   --sc-btn-px-l: 24px;  --sc-btn-font-l: var(--sc-type-button1);  --sc-btn-icon-l: 20px;
+  --sc-btn-h-xl: 48px;  --sc-btn-px-xl: 24px; --sc-btn-font-xl: var(--sc-type-button1); --sc-btn-icon-xl: 24px;
+  --sc-btn-label-px: 4px;
+  --sc-btn-ghost-px: 0;
+  --sc-btn-primary-bg: var(--sc-royal-blue-800);
+  --sc-btn-primary-bg-pressed: var(--sc-shade-100);
+  --sc-btn-primary-disabled-opacity: 0.4;
+  --sc-btn-primary-outline: var(--sc-royal-blue-600);
+  --sc-btn-primary-outline-pressed-bg: var(--sc-royal-blue-50);
+  --sc-btn-primary-outline-disabled: var(--sc-royal-blue-400);
+  --sc-btn-primary-ghost-pressed: var(--sc-royal-blue-800);
+  --sc-btn-grey-border: var(--sc-grey-200);
+  --sc-btn-grey-border-disabled: var(--sc-grey-100);
+  --sc-btn-grey-text: var(--sc-grey-800);
+  --sc-btn-grey-text-disabled: var(--sc-grey-400);
+  --sc-btn-grey-pressed-bg: var(--sc-grey-100);
+  --sc-btn-destructive-bg: var(--sc-red-600);
+  --sc-btn-destructive-bg-disabled: var(--sc-red-200);
+  --sc-btn-destructive-border: var(--sc-red-200);
+  --sc-btn-destructive-pressed-bg: var(--sc-red-100);
+  --sc-btn-destructive-px-xs: 8px; --sc-btn-destructive-px-s: 12px; --sc-btn-destructive-px-l: 16px;
+
+  /* Input — Input 40000029:11802 (label above, 4px gaps, 38px box) */
+  --sc-input-gap: 4px;
+  --sc-input-label: var(--sc-grey-600);
+  --sc-input-label-font: var(--sc-type-h4);
+  --sc-input-h: 38px;
+  --sc-input-radius: var(--sc-radius-sm);
+  --sc-input-pad: 8px;
+  --sc-input-text-px: 4px; /* inner text frame; text starts 12px from the border */
+  --sc-input-font: var(--sc-type-body1);
+  --sc-input-bg: var(--sc-shade-000);
+  --sc-input-bg-disabled: var(--sc-grey-50); /* also read only */
+  --sc-input-border: var(--sc-grey-100);
+  --sc-input-border-focus: var(--sc-royal-blue-600);
+  --sc-input-border-error: var(--sc-red-600);
+  --sc-input-value: var(--sc-grey-800);
+  --sc-input-placeholder: var(--sc-grey-400);
+  --sc-input-hint-font: var(--sc-type-body2);
+  --sc-input-hint: var(--sc-grey-400);
+  --sc-input-hint-error: var(--sc-red-600);
+  --sc-input-hint-icon: 16px;
+
+  /* Bottom sheet — bottomsheet / general 2196:82304 */
+  --sc-sheet-radius: var(--sc-radius-lg); /* top corners */
+  --sc-sheet-padding: 16px 16px 0;
+  --sc-sheet-gap: 16px;
+  --sc-sheet-bg: var(--sc-shade-000);
+  --sc-sheet-shadow: var(--sc-shadow-card);
+  --sc-sheet-header-pad: 16px 8px 8px;
+  --sc-sheet-header-gap: 8px;
+  --sc-sheet-title-font: var(--sc-type-h3);
+  --sc-sheet-desc-font: var(--sc-type-body2);
+  --sc-sheet-desc: var(--sc-grey-600);
+  --sc-sheet-cta-pad: 8px 0;
+  --sc-sheet-cta-gap: 8px;
+  --sc-home-indicator: #052033;
+
+  /* Modal — Modal / Signature */
+  --sc-modal-radius: var(--sc-radius-lg);
+  --sc-modal-padding: 32px;
+  --sc-modal-gap: 24px;
+  --sc-modal-shadow: var(--sc-shadow-4dp);
+  --sc-modal-title-font: var(--sc-type-h2);
+
+  /* Dropdown — Dropdown list 3166:1878 */
+  --sc-dropdown-radius: var(--sc-radius-md);
+  --sc-dropdown-pad: 4px;
+  --sc-dropdown-bg: #ffffff;
+  --sc-dropdown-shadow: var(--sc-shadow-dropdown);
+  --sc-dropdown-item-h: 40px;
+  --sc-dropdown-item-pad: 10px 12px;
+  --sc-dropdown-item-font: var(--sc-type-body2);
+
+  /* Toast — Toast - Messages 38:739 (no border) */
+  --sc-toast-h: 36px;
+  --sc-toast-radius: var(--sc-radius-sm);
+  --sc-toast-pad: 8px;
+  --sc-toast-icon: 20px;
+  --sc-toast-label-px: 4px;
+  --sc-toast-font: var(--sc-type-body2);
+  --sc-toast-textonly-font: var(--sc-type-body3);
+  --sc-toast-textonly-icon: 16px;
+
+  /* Chip — Chips 31:13013 */
+  --sc-chip-radius: var(--sc-radius-lg);
+  --sc-chip-h-xs: 20px; --sc-chip-pad-xs: 2px 6px; --sc-chip-font-xs: var(--sc-type-body3); --sc-chip-icon-xs: 16px;
+  --sc-chip-h-s: 24px;  --sc-chip-pad-s: 4px 6px;  --sc-chip-font-s: var(--sc-type-body3);  --sc-chip-icon-s: 16px;
+  --sc-chip-h-m: 28px;  --sc-chip-pad-m: 4px 6px;  --sc-chip-font-m: var(--sc-type-body2);  --sc-chip-icon-m: 16px;
+  --sc-chip-h-l: 36px;  --sc-chip-pad-l: 8px;      --sc-chip-font-l: var(--sc-type-body2);  --sc-chip-icon-l: 20px;
+  --sc-chip-label-px: 2px;
+
+  /* Selection control — Checkbox 14:15089, Radio 14:14944 (size M) */
+  --sc-check-box: 20px;               /* drawn shape inside a 24px icon */
+  --sc-check-hit: 32px;               /* icon container, padding 4 */
+  --sc-check-radius: 5px;
+  --sc-check-border: var(--sc-grey-400);
+  --sc-check-on: var(--sc-royal-blue-600);
+  --sc-check-on-disabled: var(--sc-royal-blue-400);
+  --sc-check-off-disabled: var(--sc-grey-100);
+  --sc-check-hover-off: var(--sc-grey-50);
+  --sc-check-hover-on: var(--sc-royal-blue-100);
+  --sc-radio-hover-on: var(--sc-royal-blue-200);
+  --sc-radio-dot: 14px;
+  --sc-check-label-font: var(--sc-type-subtitle2);
+  --sc-check-label-px: 4px;
+
+  /* Switch — switch 40000346:25587 */
+  --sc-switch-w: 33px;
+  --sc-switch-h: 20px;
+  --sc-switch-pad: 3px;
+  --sc-switch-thumb: 14px;
+  --sc-switch-off: var(--sc-grey-200);
+  --sc-switch-on: var(--sc-royal-blue-600);
+  --sc-switch-disabled-opacity: 0.48;
+  --sc-switch-on-disabled: var(--sc-royal-blue-400); /* Switch 14:14639: checked disabled uses a lighter fill, not opacity */
+  --sc-switch-dash-w: 12px;           /* indeterminate bar */
+  --sc-switch-dash-h: 2px;
+  --sc-switch-label-gap: 9px;
+
+  /* Segmented toggle — Toggle 3561:6639 */
+  --sc-segmented-bg: var(--sc-grey-100);
+  --sc-segmented-pad: 4px;
+  --sc-segmented-gap: 2px;
+  --sc-segmented-radius: 22px;
+  --sc-segmented-item-pad: 6px 12px;
+  --sc-segmented-item-radius: 18px;
+  --sc-segmented-item-bg: var(--sc-shade-000);
+  --sc-segmented-item-shadow: var(--sc-shadow-1dp);
+  --sc-segmented-font: var(--sc-type-subtitle2);
+  --sc-segmented-off: var(--sc-grey-600);
+
+  /* Selection with tag — Radio/Checkbox "Size=M Chips" 40000281:39506 */
+  --sc-check-tag-gap: 8px;
+  --sc-check-tag-pad: 4px 6px;
+  --sc-check-tag-bg: var(--sc-grey-50);
+  --sc-check-tag-border: var(--sc-grey-100);
+  --sc-check-tag-font: var(--sc-type-body3);
+
+  /* Empty state (dropdown) — 3166:1830 */
+  --sc-empty-illustration: 40px;
+  --sc-empty-gap: 7px;
+  --sc-empty-title-font: var(--sc-type-subtitle3);
+  --sc-empty-desc-font: var(--sc-type-body3);
+  --sc-empty-text: var(--sc-grey-400);
+
+  /* Selection option row — 10241:4908 */
+  --sc-option-h: 44px;
+  --sc-option-pad: 8px;
+  --sc-option-gap: 4px;
+
+  /* Card selection — 3424:35335 */
+  --sc-card-selection-radius: var(--sc-radius-sm);
+  --sc-card-selection-pad: 8px;
+  --sc-card-selection-gap: 4px;
+  --sc-card-selection-bg: var(--sc-shade-000);
+  --sc-card-selection-border: var(--sc-grey-100);
+  --sc-card-selection-border-selected: var(--sc-royal-blue-600);
+  --sc-card-selection-border-readonly: var(--sc-royal-blue-200);
+  --sc-card-selection-title-font: var(--sc-type-subtitle1);
+  --sc-card-selection-desc-font: var(--sc-type-body2);
+  --sc-card-selection-label-pad: 2px 4px;
+
+  /* Dropdown extras — list item 38:1295, search 3017:164082 */
+  --sc-dropdown-item-gap: 8px;
+  --sc-dropdown-item-radius: var(--sc-radius-sm);
+  --sc-dropdown-item-hover: var(--sc-grey-50);
+  --sc-dropdown-item-selected: var(--sc-royal-blue-600);
+  --sc-dropdown-divider: var(--sc-grey-50);
+  --sc-dropdown-search-icon: var(--sc-grey-400);
+  --sc-dropdown-footer-pad: 8px 12px;
+  --sc-dropdown-footer-gap: 12px;
+
+  /* Date & time picker — 281:13175 */
+  --sc-wheel-row-h: 28px;
+  --sc-wheel-row-pad: 4px 16px;
+  --sc-wheel-row-font: var(--sc-type-body2);
+  --sc-wheel-row-color: var(--sc-grey-600);
+  --sc-wheel-selected-h: 40px;
+  --sc-wheel-selected-pad: 8px 16px;
+  --sc-wheel-selected-font: var(--sc-type-subtitle1);
+  --sc-wheel-selected-bg: var(--sc-royal-blue-50);
+  --sc-wheel-edge-opacity: 0.5;
+  --sc-picker-sheet-pad: 24px 16px 0;
+  --sc-calendar-radius: var(--sc-radius-md); /* Figma 16px */
+  --sc-calendar-pad: 8px;
+  --sc-calendar-gap: 6px;
+  --sc-date-cell: 32px;
+  --sc-date-dot: 28px;
+  --sc-date-text: #212b36;            /* off-palette in Figma */
+  --sc-date-range-bg: #f4f6f8;        /* off-palette in Figma */
+  --sc-date-hover-bg: var(--sc-grey-50);
+  --sc-date-selected-bg: var(--sc-royal-blue-600);
+  --sc-date-today: var(--sc-royal-blue-600);
+  --sc-time-cell-radius: var(--sc-radius-sm);
+
+  /* Stepper — booking stepper 40008214:630171 */
+  --sc-step-size: 32px;
+  --sc-step-border: 2px;
+  --sc-step-trail: 2px;
+  --sc-step-gap: 6px;
+  --sc-step-font: var(--sc-type-subtitle2);
+  --sc-step-done: var(--sc-royal-blue-600);
+  --sc-step-label-active: #0162dd;    /* Figma uses this, not royal-blue-600 */
+  --sc-step-todo-border: var(--sc-grey-100);
+  --sc-step-default: var(--sc-grey-600);
+  --sc-step-active: var(--sc-royal-blue-600);
+}
